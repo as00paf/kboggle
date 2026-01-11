@@ -1,5 +1,6 @@
 package org.pafoid.kboggle.console
 
+import org.pafoid.kboggle.console.commands.AddWordCommand
 import org.pafoid.kboggle.console.commands.HelpCommand
 import org.pafoid.kboggle.console.commands.ListPlayersCommand
 import org.pafoid.kboggle.console.commands.StatusCommand
@@ -19,7 +20,8 @@ class ConsoleService(private val gameServer: GameServer) {
             HelpCommand(),
             ListPlayersCommand(gameServer),
             StatusCommand(),
-            StopCommand()
+            StopCommand(),
+            AddWordCommand(),
         )
         CommandRegistry.register(commands)
     }

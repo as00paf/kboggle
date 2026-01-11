@@ -14,6 +14,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.pafoid.kboggle.extensions.removeAccents
 import org.pafoid.kboggle.game.state.GameState
+import org.pafoid.kboggle.web.MessageHandler
 import org.pafoid.kboggle.web.SocketService
 import java.util.*
 import kotlin.concurrent.schedule
@@ -30,7 +31,8 @@ class GameServer(private val config: BoggleConfig, private val socketService:Soc
     private val userFoundWords = mutableListOf<String>()
     private val winners = mutableListOf<User>()
 
-    private val solver = Solver()
+    private val messageHandler = MessageHandler(socketService, this)
+    val solver = Solver()
     private var timer = Timer()
 
     private var board: Board? = null
@@ -42,6 +44,7 @@ class GameServer(private val config: BoggleConfig, private val socketService:Soc
     init {
         val port = System.getenv("BOGGLE_SERVER_PORT")?.toInt() ?: SERVER_PORT
         println("KBoggle Game server running on: http://localhost:$port")
+        messageHandler.handleMessages()
     }
 
     fun initGame() {

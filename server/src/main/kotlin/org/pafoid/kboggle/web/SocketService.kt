@@ -104,8 +104,8 @@ class SocketService {
                         incoming.consumeEach { frame ->
                             if (frame is Frame.Text) {
                                 val messageResponse = receiveDeserialized<GameMessage>()
-                                incomingMessageFlow.emit(ClientMessage(connectionId, messageResponse))
                                 ServerMetrics.recordMessage(false)
+                                incomingMessageFlow.emit(ClientMessage(connectionId, messageResponse))
                             }
                         }
                     }.onFailure { exception ->
